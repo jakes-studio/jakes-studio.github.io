@@ -1,0 +1,3 @@
+# AdMob の app-ads.txt
+# AdMob を再有効化したら、管理画面の「アプリ」→「app-ads.txt を設定」に表示される1行で、下の行を置き換えて先頭の「# 」を外してください。
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

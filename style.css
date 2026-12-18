@@ -1,0 +1,151 @@
+/* Jake's Studio サイト共通スタイル（アプリ「お薬の時間です」の配色に合わせた緑と紺） */
+:root {
+  --green: #12804f;
+  --green-light: #e8f4ee;
+  --navy: #1a3e8c;
+  --text: #1f2328;
+  --text-sub: #5b6470;
+  --bg: #f3f9f5;
+  --card: #ffffff;
+  --border: #dbe7df;
+  --caution-bg: #fff7e6;
+  --caution-border: #f0c36d;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --green: #3dcc85;
+    --green-light: #173326;
+    --navy: #94b3fa;
+    --text: #e8eaed;
+    --text-sub: #a5adb8;
+    --bg: #111513;
+    --card: #1c211e;
+    --border: #2c3530;
+    --caution-bg: #2e2716;
+    --caution-border: #8a6d2b;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+a { color: var(--green); }
+
+header.site-header {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+}
+
+header.site-header .inner,
+main,
+footer .inner {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+header.site-header .inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.site-title {
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--navy);
+  text-decoration: none;
+}
+
+/* 画面が狭いときはメニューを折り返して、横にはみ出さないようにする */
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
+nav a {
+  text-decoration: none;
+  font-size: 15px;
+}
+
+main { padding-top: 32px; padding-bottom: 48px; }
+
+h1 { color: var(--navy); font-size: 28px; line-height: 1.4; margin: 0 0 16px; }
+h2 { color: var(--navy); font-size: 21px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 2px solid var(--green-light); }
+h3 { font-size: 18px; margin: 24px 0 8px; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 24px;
+  margin: 24px 0;
+}
+
+.app-hero {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.app-hero img {
+  width: 112px;
+  height: 112px;
+  border-radius: 24px;
+  flex-shrink: 0;
+}
+
+.app-hero h2 { border: none; margin: 0 0 4px; padding: 0; }
+.app-hero p { margin: 0; color: var(--text-sub); }
+
+.caution {
+  background: var(--caution-bg);
+  border: 1px solid var(--caution-border);
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin: 24px 0;
+}
+
+.caution strong { display: block; margin-bottom: 4px; }
+
+ul, ol { padding-left: 1.4em; }
+li { margin: 4px 0; }
+
+.links { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+.links a {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--green-light);
+  text-decoration: none;
+  font-size: 15px;
+}
+
+.studio-logo { display: block; width: 220px; max-width: 60%; margin: 8px auto 0; }
+
+.meta { color: var(--text-sub); font-size: 15px; }
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 24px 0 40px;
+  color: var(--text-sub);
+  font-size: 14px;
+  text-align: center;
+}
+
+footer a { margin: 0 8px; }
