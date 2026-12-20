@@ -8,9 +8,12 @@
   --bg: #f3f9f5;
   --card: #ffffff;
   --border: #dbe7df;
-  --tab-bg: #e4ece7;            /* 選ばれていないタブの色 */
   --caution-bg: #fff7e6;
   --caution-border: #f0c36d;
+  /* ヘッダーとタブはどのページでも同じ薄いグレー（ページごとの色と区別するため） */
+  --header-bg: #eef0f2;
+  --header-border: #d5d9de;
+  --tab-bg: #e1e4e8;            /* 選ばれていないタブの色 */
 }
 
 @media (prefers-color-scheme: dark) {
@@ -23,9 +26,27 @@
     --bg: #111513;
     --card: #1c211e;
     --border: #2c3530;
-    --tab-bg: #252d29;
     --caution-bg: #2e2716;
     --caution-border: #8a6d2b;
+    --header-bg: #1b1d20;
+    --header-border: #33373c;
+    --tab-bg: #272a2e;
+  }
+}
+
+/* ===== ページごとの色 =====
+   上の :root は「お薬飲みましたか」の緑。トップページは白（ダークモードでは黒に近いグレー）にする。
+   アプリが増えたら body に class="app-○○" を付け、ここに --bg / --green / --green-light などの上書きを足す */
+body.home {
+  --bg: #ffffff;
+  --border: #e3e6ea;
+}
+
+@media (prefers-color-scheme: dark) {
+  body.home {
+    --bg: #121314;
+    --card: #1c1d20;
+    --border: #2f3236;
   }
 }
 
@@ -43,8 +64,8 @@ body {
 a { color: var(--green); }
 
 header.site-header {
-  background: var(--card);
-  border-bottom: 1px solid var(--border);
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--header-border);
 }
 
 header.site-header .inner,
@@ -169,7 +190,7 @@ nav.app-tabs a {
   position: relative;
   padding: 7px 16px 6px;
   margin-bottom: -1px;         /* ヘッダー下の線に重ねる */
-  border: 1px solid var(--border);
+  border: 1px solid var(--header-border);
   border-bottom: none;
   border-radius: 12px 12px 0 0;
   background: var(--tab-bg);
@@ -279,3 +300,6 @@ table.legend .dash { color: var(--text-sub); font-size: 20px; }
 @media (prefers-color-scheme: dark) {
   .warn { color: #ff8a80; }
 }
+
+/* トップページは背景が白なので、アプリのボタンに軽い影を付けて押せるものだと分かるようにする */
+body.home a.app-card { box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06); }
