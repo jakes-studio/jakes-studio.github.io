@@ -8,6 +8,7 @@
   --bg: #f3f9f5;
   --card: #ffffff;
   --border: #dbe7df;
+  --tab-bg: #e4ece7;            /* 選ばれていないタブの色 */
   --caution-bg: #fff7e6;
   --caution-border: #f0c36d;
 }
@@ -22,6 +23,7 @@
     --bg: #111513;
     --card: #1c211e;
     --border: #2c3530;
+    --tab-bg: #252d29;
     --caution-bg: #2e2716;
     --caution-border: #8a6d2b;
   }
@@ -151,30 +153,45 @@ footer {
 
 footer a { margin: 0 8px; }
 
-/* ===== アプリごとのタブ（ヘッダーの下段）===== */
+/* ===== タブ（ヘッダーの下段）=====
+   フォルダのタブのような見た目。選ばれていないタブにも色を付け、
+   選ばれているタブは下の領域と同じ色にして、ヘッダーの線を隠してつながって見えるようにする */
 nav.app-tabs {
   display: flex;
-  gap: 4px;
-  overflow-x: auto;            /* アプリが増えて入りきらないときは横にスクロール */
+  flex-wrap: wrap;             /* アプリが増えて入りきらないときは折り返す */
+  align-items: flex-end;
+  gap: 6px;
   padding-top: 0;
   padding-bottom: 0;
 }
 
 nav.app-tabs a {
-  flex-shrink: 0;
-  padding: 8px 16px;
+  position: relative;
+  padding: 7px 16px 6px;
+  margin-bottom: -1px;         /* ヘッダー下の線に重ねる */
+  border: 1px solid var(--border);
+  border-bottom: none;
   border-radius: 12px 12px 0 0;
+  background: var(--tab-bg);
   color: var(--text-sub);
   text-decoration: none;
   font-size: 15px;
   font-weight: 600;
-  border-bottom: 3px solid transparent;
 }
 
+nav.app-tabs a:hover { color: var(--green); }
+
+/* 選ばれているタブ：少し高くし、すぐ下の領域と同じ色で線を隠す（下の行で領域ごとに色を合わせる） */
 nav.app-tabs a.active {
+  padding-top: 10px;
+  padding-bottom: 7px;
   color: var(--green);
-  background: var(--green-light);
-  border-bottom-color: var(--green);
+  background: var(--green-light);   /* アプリのページ：下のページ切り替えの帯と同じ色 */
+}
+
+body.home nav.app-tabs a.active {
+  color: var(--navy);
+  background: var(--bg);            /* トップページ：本文の背景と同じ色 */
 }
 
 /* ===== アプリ内のページ切り替え（タブの下）===== */
@@ -195,9 +212,22 @@ nav.sub-nav a { text-decoration: none; font-size: 15px; }
 nav.sub-nav a.active { font-weight: 700; color: var(--navy); }
 
 /* ===== トップページのアプリ一覧 ===== */
-a.app-card { display: block; color: inherit; text-decoration: none; }
+/* アプリへのリンクは小さめの横長のボタンにする（アイコン・名前・説明・矢印を1行に並べる） */
+a.app-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  margin: 12px 0;
+  color: inherit;
+  text-decoration: none;
+}
 a.app-card:hover { border-color: var(--green); }
-a.app-card h3 { margin: 0 0 4px; color: var(--navy); }
+a.app-card img { width: 56px; height: 56px; border-radius: 13px; flex-shrink: 0; }
+a.app-card .app-card-text { flex: 1; min-width: 0; }
+a.app-card h3 { margin: 0; font-size: 17px; color: var(--navy); }
+a.app-card p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--text-sub); }
+a.app-card .chevron { color: var(--text-sub); font-size: 22px; line-height: 1; }
 .app-hero h1.app-name { margin: 0 0 4px; font-size: 24px; }
 
 /* ===== 使い方ページ ===== */

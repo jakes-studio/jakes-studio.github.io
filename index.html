@@ -7,13 +7,14 @@
   <meta name="description" content="Jake's Studio が開発する iPhone アプリの紹介とサポートのページです。">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="home">
   <header class="site-header">
     <div class="inner">
       <a class="site-title" href="index.html">Jake's Studio</a>
     </div>
     <!-- アプリごとのタブ。アプリが増えたら、ここに a 要素を1つ足す（全ページ共通） -->
     <nav class="app-tabs inner" aria-label="アプリ">
+      <a class="active" href="index.html" aria-current="page">トップ</a>
       <a href="okusuri/index.html">お薬飲みましたか</a>
     </nav>
   </header>
@@ -25,13 +26,12 @@
     <h2>アプリ</h2>
     <!-- アプリが増えたら、この a.app-card を1つずつ足す -->
     <a class="card app-card" href="okusuri/index.html">
-      <div class="app-hero">
-        <img src="images/okusuri-icon.png" alt="">
-        <div>
-          <h3>お薬飲みましたか</h3>
-          <p>1週間の服薬スケジュールを、ひと目で確認・記録できるアプリ</p>
-        </div>
+      <img src="images/okusuri-icon.png" alt="">
+      <div class="app-card-text">
+        <h3>お薬飲みましたか</h3>
+        <p>1週間の服薬スケジュールを、ひと目で確認・記録できるアプリ</p>
       </div>
+      <span class="chevron" aria-hidden="true">›</span>
     </a>
 
     <img class="studio-logo" src="images/studio-logo.png" alt="Jake's Studio">
