@@ -46,6 +46,7 @@ header.site-header {
 }
 
 header.site-header .inner,
+nav.sub-nav .inner,
 main,
 footer .inner {
   max-width: 760px;
@@ -53,7 +54,7 @@ footer .inner {
   padding: 0 20px;
 }
 
-header.site-header .inner {
+header.site-header div.inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -149,3 +150,102 @@ footer {
 }
 
 footer a { margin: 0 8px; }
+
+/* ===== アプリごとのタブ（ヘッダーの下段）===== */
+nav.app-tabs {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;            /* アプリが増えて入りきらないときは横にスクロール */
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+nav.app-tabs a {
+  flex-shrink: 0;
+  padding: 8px 16px;
+  border-radius: 12px 12px 0 0;
+  color: var(--text-sub);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  border-bottom: 3px solid transparent;
+}
+
+nav.app-tabs a.active {
+  color: var(--green);
+  background: var(--green-light);
+  border-bottom-color: var(--green);
+}
+
+/* ===== アプリ内のページ切り替え（タブの下）===== */
+nav.sub-nav {
+  background: var(--green-light);
+  border-bottom: 1px solid var(--border);
+}
+
+nav.sub-nav .inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+nav.sub-nav a { text-decoration: none; font-size: 15px; }
+nav.sub-nav a.active { font-weight: 700; color: var(--navy); }
+
+/* ===== トップページのアプリ一覧 ===== */
+a.app-card { display: block; color: inherit; text-decoration: none; }
+a.app-card:hover { border-color: var(--green); }
+a.app-card h3 { margin: 0 0 4px; color: var(--navy); }
+.app-hero h1.app-name { margin: 0 0 4px; font-size: 24px; }
+
+/* ===== 使い方ページ ===== */
+.toc { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px 20px 16px 2.4em; }
+h2[id] { scroll-margin-top: 16px; }
+
+.steps li { margin: 8px 0; }
+
+.figure { margin: 24px 0; text-align: center; }
+.figure svg.qr-figure { width: 100%; max-width: 340px; height: auto; }
+.figure figcaption { color: var(--text-sub); font-size: 14px; margin-top: 8px; }
+
+.text-orange { color: #d9731a; font-weight: 700; }
+
+table.legend {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+table.legend th, table.legend td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: middle;
+}
+
+table.legend tr:last-child th, table.legend tr:last-child td { border-bottom: none; }
+table.legend td.mark { width: 44px; text-align: center; }
+table.legend td.mark svg { display: block; margin: 0 auto; }
+table.legend th { white-space: nowrap; font-size: 15px; }
+table.legend .dash { color: var(--text-sub); font-size: 20px; }
+
+/* アプリ画面のスクリーンショット（スマホでも大きくなりすぎないよう幅を抑え、iPhone らしく角を丸める） */
+.figure img.screenshot {
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  border-radius: 28px;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+/* 健康に関わる注意の一文（注意書きの枠の中だけで使い、多用しない） */
+.warn { color: #c62828; font-weight: 700; }
+@media (prefers-color-scheme: dark) {
+  .warn { color: #ff8a80; }
+}

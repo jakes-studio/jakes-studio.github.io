@@ -4,62 +4,41 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jake's Studio</title>
-  <meta name="description" content="Jake's Studio が開発する iPhone アプリ「お薬飲みましたか」の紹介ページです。">
+  <meta name="description" content="Jake's Studio が開発する iPhone アプリの紹介とサポートのページです。">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="site-header">
     <div class="inner">
       <a class="site-title" href="index.html">Jake's Studio</a>
-      <nav>
-        <a href="support.html">サポート</a>
-        <a href="privacy.html">プライバシーポリシー</a>
-        <a href="terms.html">利用規約・免責事項</a>
-      </nav>
     </div>
+    <!-- アプリごとのタブ。アプリが増えたら、ここに a 要素を1つ足す（全ページ共通） -->
+    <nav class="app-tabs inner" aria-label="アプリ">
+      <a href="okusuri/index.html">お薬飲みましたか</a>
+    </nav>
   </header>
 
   <main>
     <h1>Jake's Studio</h1>
-    <p>Jake's Studio は、毎日の暮らしを少し便利にする iPhone アプリを個人で開発しています。</p>
+    <p>Jake's Studio は、毎日の暮らしを少し便利にする iPhone アプリを開発しています。</p>
 
-    <div class="card">
+    <h2>アプリ</h2>
+    <!-- アプリが増えたら、この a.app-card を1つずつ足す -->
+    <a class="card app-card" href="okusuri/index.html">
       <div class="app-hero">
-        <img src="images/okusuri-icon.png" alt="お薬飲みましたか アプリアイコン">
+        <img src="images/okusuri-icon.png" alt="">
         <div>
-          <h2>お薬飲みましたか</h2>
+          <h3>お薬飲みましたか</h3>
           <p>1週間の服薬スケジュールを、ひと目で確認・記録できるアプリ</p>
         </div>
       </div>
-
-      <h3>主な機能</h3>
-      <ul>
-        <li>お薬手帳の QR コードを読み取って、お薬を登録</li>
-        <li>処方の内容から、1日の回数・時間帯・量を読み取って表示</li>
-        <li>朝・昼・晩・寝る前の時間帯ごとに、1週間の服薬を「未／済」で記録</li>
-        <li>服薬の時間をアラームでお知らせ（オフにすることもできます）</li>
-      </ul>
-
-      <div class="caution">
-        <strong>ご利用にあたってのお願い</strong>
-        QR コードから読み取った回数・時間帯・量は、アプリが自動で読み取り・算出したものです。読み取りの誤りや処方の書き方によって、正しく表示されない場合があります。お薬を飲む前に、<b>必ず薬袋・お薬の説明書・医師や薬剤師の指示とご自身で照らし合わせて確認</b>してください。
-      </div>
-
-      <div class="links">
-        <a href="support.html">サポート・よくある質問</a>
-        <a href="privacy.html">プライバシーポリシー</a>
-        <a href="terms.html">利用規約・免責事項</a>
-      </div>
-    </div>
+    </a>
 
     <img class="studio-logo" src="images/studio-logo.png" alt="Jake's Studio">
   </main>
 
   <footer>
     <div class="inner">
-      <a href="support.html">サポート</a>
-      <a href="privacy.html">プライバシーポリシー</a>
-      <a href="terms.html">利用規約・免責事項</a>
       <p>&copy; Jake's Studio</p>
     </div>
   </footer>

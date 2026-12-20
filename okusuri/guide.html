@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>使い方｜お薬飲みましたか｜Jake's Studio</title>
+  <meta name="description" content="iPhone アプリ「お薬飲みましたか」の使い方と画面の見方です。">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="site-title" href="../index.html">Jake's Studio</a>
+    </div>
+    <!-- アプリごとのタブ。アプリが増えたら、ここに a 要素を1つ足す（全ページ共通） -->
+    <nav class="app-tabs inner" aria-label="アプリ">
+      <a class="active" href="index.html">お薬飲みましたか</a>
+    </nav>
+  </header>
+  <nav class="sub-nav" aria-label="お薬飲みましたか のページ">
+    <div class="inner">
+        <a href="index.html">概要</a>
+        <a href="guide.html" class="active" aria-current="page">使い方</a>
+        <a href="support.html">よくある質問・お問い合わせ</a>
+        <a href="privacy.html">プライバシーポリシー</a>
+        <a href="terms.html">利用規約・免責事項</a>
+    </div>
+  </nav>
+
+  <main>
+    <h1>使い方</h1>
+    <p>「お薬飲みましたか」の基本的な使い方と、画面の見方をご案内します。</p>
+
+    <ol class="toc">
+      <li><a href="#qr">読み取る QR コード</a></li>
+      <li><a href="#register">お薬を登録する</a></li>
+      <li><a href="#assign">時間帯に割り振る</a></li>
+      <li><a href="#time">服薬の時刻を決める</a></li>
+      <li><a href="#record">飲んだら記録する</a></li>
+      <li><a href="#screen">画面の見方</a></li>
+      <li><a href="#alarm">アラームについて</a></li>
+    </ol>
+
+    <!-- ===== 1. 読み取る QR コード ===== -->
+    <h2 id="qr">1. 読み取る QR コード</h2>
+    <p>読み取るのは、<b>薬局でお薬と一緒にもらう説明書（明細書）</b>に印刷されている QR コードです。多くの場合、紙の<b>下の方</b>にあります。</p>
+
+    <figure class="figure">
+      <!-- 説明書のイメージ図。実在の書式ではなく、QR コードの位置を示すためのざっくりとした図 -->
+      <svg class="qr-figure" viewBox="0 0 320 430" role="img" aria-labelledby="qr-fig-title">
+        <title id="qr-fig-title">お薬の説明書のイメージ。下の方に QR コードが印刷されている</title>
+        <!-- 紙 -->
+        <rect x="20" y="10" width="280" height="400" rx="6" fill="#ffffff" stroke="#c9d3cc" stroke-width="2"/>
+        <!-- 見出し -->
+        <rect x="20" y="10" width="280" height="44" rx="6" fill="#e8f4ee"/>
+        <rect x="20" y="40" width="280" height="14" fill="#e8f4ee"/>
+        <text x="160" y="39" text-anchor="middle" font-size="17" font-weight="700" fill="#1a3e8c">お薬の説明書</text>
+        <!-- 名前・日付 -->
+        <rect x="40" y="70" width="110" height="8" rx="4" fill="#d5dbd7"/>
+        <rect x="200" y="70" width="80" height="8" rx="4" fill="#d5dbd7"/>
+        <!-- お薬の行（3つ） -->
+        <g>
+          <rect x="40" y="96" width="240" height="56" rx="8" fill="#f6f8f7"/>
+          <rect x="52" y="112" width="34" height="18" rx="9" fill="#f3b8b8"/>
+          <rect x="52" y="112" width="17" height="18" rx="9" fill="#e57373"/>
+          <rect x="98" y="110" width="120" height="8" rx="4" fill="#b9c2bd"/>
+          <rect x="98" y="126" width="160" height="6" rx="3" fill="#d5dbd7"/>
+          <rect x="98" y="138" width="100" height="6" rx="3" fill="#d5dbd7"/>
+        </g>
+        <g>
+          <rect x="40" y="160" width="240" height="56" rx="8" fill="#f6f8f7"/>
+          <circle cx="69" cy="185" r="12" fill="#ffffff" stroke="#b9c2bd" stroke-width="2"/>
+          <line x1="61" y1="185" x2="77" y2="185" stroke="#b9c2bd" stroke-width="2"/>
+          <rect x="98" y="174" width="110" height="8" rx="4" fill="#b9c2bd"/>
+          <rect x="98" y="190" width="160" height="6" rx="3" fill="#d5dbd7"/>
+          <rect x="98" y="202" width="120" height="6" rx="3" fill="#d5dbd7"/>
+        </g>
+        <g>
+          <rect x="40" y="224" width="240" height="56" rx="8" fill="#f6f8f7"/>
+          <rect x="52" y="240" width="34" height="18" rx="9" fill="#b8cff3"/>
+          <rect x="52" y="240" width="17" height="18" rx="9" fill="#6f95d8"/>
+          <rect x="98" y="238" width="130" height="8" rx="4" fill="#b9c2bd"/>
+          <rect x="98" y="254" width="150" height="6" rx="3" fill="#d5dbd7"/>
+          <rect x="98" y="266" width="90" height="6" rx="3" fill="#d5dbd7"/>
+        </g>
+        <!-- 下の方の文字（薬局名など） -->
+        <rect x="40" y="304" width="120" height="7" rx="3.5" fill="#d5dbd7"/>
+        <rect x="40" y="318" width="90" height="7" rx="3.5" fill="#d5dbd7"/>
+        <rect x="40" y="332" width="105" height="7" rx="3.5" fill="#d5dbd7"/>
+        <!-- QR コード（イメージ） -->
+        <g transform="translate(196 300)">
+          <rect x="0" y="0" width="80" height="80" fill="#ffffff"/>
+          <!-- 角の目印 -->
+          <rect x="4" y="4" width="22" height="22" fill="#222"/><rect x="8" y="8" width="14" height="14" fill="#fff"/><rect x="11" y="11" width="8" height="8" fill="#222"/>
+          <rect x="54" y="4" width="22" height="22" fill="#222"/><rect x="58" y="8" width="14" height="14" fill="#fff"/><rect x="61" y="11" width="8" height="8" fill="#222"/>
+          <rect x="4" y="54" width="22" height="22" fill="#222"/><rect x="8" y="58" width="14" height="14" fill="#fff"/><rect x="11" y="61" width="8" height="8" fill="#222"/>
+          <!-- 点の模様 -->
+          <g fill="#222">
+            <rect x="32" y="4" width="5" height="5"/><rect x="42" y="9" width="5" height="5"/><rect x="32" y="16" width="5" height="5"/>
+            <rect x="37" y="24" width="5" height="5"/><rect x="4" y="32" width="5" height="5"/><rect x="14" y="37" width="5" height="5"/>
+            <rect x="24" y="32" width="5" height="5"/><rect x="32" y="32" width="10" height="5"/><rect x="47" y="34" width="5" height="5"/>
+            <rect x="57" y="32" width="5" height="5"/><rect x="67" y="37" width="9" height="5"/><rect x="37" y="42" width="5" height="5"/>
+            <rect x="52" y="44" width="5" height="5"/><rect x="62" y="47" width="5" height="5"/><rect x="32" y="52" width="5" height="5"/>
+            <rect x="42" y="57" width="5" height="5"/><rect x="54" y="57" width="5" height="5"/><rect x="66" y="55" width="5" height="5"/>
+            <rect x="32" y="64" width="5" height="5"/><rect x="47" y="67" width="5" height="5"/><rect x="59" y="66" width="5" height="5"/>
+            <rect x="71" y="64" width="5" height="5"/><rect x="38" y="71" width="5" height="5"/><rect x="64" y="71" width="5" height="5"/>
+            <rect x="14" y="44" width="5" height="5"/><rect x="4" y="44" width="5" height="5"/>
+          </g>
+        </g>
+        <!-- 目印（オレンジの枠と吹き出し） -->
+        <rect x="188" y="292" width="96" height="96" rx="10" fill="none" stroke="#f08a24" stroke-width="4" stroke-dasharray="9 6"/>
+        <g>
+          <rect x="70" y="372" width="112" height="30" rx="15" fill="#f08a24"/>
+          <path d="M178 380 L194 372 L182 392 Z" fill="#f08a24"/>
+          <text x="126" y="393" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">ここを読み取る</text>
+        </g>
+      </svg>
+      <figcaption>説明書のイメージ。QR コードの位置・大きさ・書類の名前は、薬局によって異なります。</figcaption>
+    </figure>
+
+    <ul>
+      <li>書類の名前は「お薬の説明書」「薬剤情報提供書」「お薬の明細書」など、薬局によって違います。</li>
+      <li>お薬の数が多いと、QR コードが<b>2つ以上に分かれて</b>印刷されていることがあります。その場合は、<b>左から（縦に並んでいるときは上から）順番に</b>、すべて続けて読み取ってください。</li>
+      <li>薬局によっては、QR コードが印刷されていない場合もあります。そのときは手入力で登録できます（<a href="#register">次の項目</a>を参照）。</li>
+    </ul>
+
+    <!-- ===== 2. お薬を登録する ===== -->
+    <h2 id="register">2. お薬を登録する</h2>
+    <h3>QR コードで登録する</h3>
+    <ol class="steps">
+      <li>画面右上の「設定」→ 上部の「新薬追加設定」を開き、「QR読み取り」を押します。</li>
+      <li>カメラが起動したら、説明書の QR コードを写します。QR コードが複数ある場合は、左から（上から）順番に1つずつ写します。</li>
+      <li>読み取れると、画面の下に「読み取り中: ○件」と、読み取った件数が表示されます。QR コードの数と件数が同じになったら、右上の「完了」を押します。</li>
+      <li>飲む時間帯が処方から分からないお薬があるときは、「服用時間の確認」の画面が出ます。薬袋や説明書を見て、朝・昼・晩・寝る前から選んで「確定」を押します。</li>
+      <li>「時間帯へ割り振りますか？」と表示されたら、「割り振る」を選ぶと、読み取った内容に合わせて自動で時間帯に割り振ります。自分で割り振る場合は「割り振らない」を選びます。</li>
+    </ol>
+    <figure class="figure">
+      <img class="screenshot" src="../images/okusuri/qr-scan.jpg" width="553" height="1200" loading="lazy"
+           alt="QR読み取りの画面。3つ並んだ QR コードを読み取っていて、画面の下に「読み取り中: 2件」と表示されている">
+      <figcaption>3つに分かれた QR コードを読み取っているところ。2つ目まで読み取れて「読み取り中: 2件」と表示されています（お薬の情報と QR コードはぼかしています）。</figcaption>
+    </figure>
+
+    <p>同じ病院の同じお薬は、重複して登録されません。量などが変わっているときは、更新するかどうかを確認する画面が出ます。</p>
+
+    <h3>手入力で登録する</h3>
+    <p>「設定」→「新薬追加設定」の「新規薬追加」に、お薬の名前・量などを入力して「追加」を押します。</p>
+
+    <div class="caution">
+      <strong>登録した内容は、必ずご自身で確認してください</strong>
+      <b class="warn">誤った内容のままお薬を飲むと、健康を害するおそれがあります。</b>
+      読み取った回数・時間帯・量や自動の割り振りは、正しくない場合があります。登録したお薬は「新薬追加設定」の「登録済みの薬」から、内容の確認・修正ができます。薬袋・説明書・医師や薬剤師の指示と照らし合わせてください。
+    </div>
+
+    <!-- ===== 3. 時間帯に割り振る ===== -->
+    <h2 id="assign">3. 時間帯に割り振る</h2>
+    <p>「設定」→「薬振り分け」で、朝・昼・晩・寝る前のそれぞれに飲むお薬を決めます。各時間帯の「追加」を押して、お薬を選んで「保存」します。外すときは、お薬の横の「－」を押します。</p>
+    <p>お薬が割り振られていない時間帯は、表に「－」と表示され、アラームも鳴りません。</p>
+
+    <!-- ===== 4. 服薬の時刻を決める ===== -->
+    <h2 id="time">4. 服薬の時刻を決める</h2>
+    <p>「設定」→「時間設定」で、時間帯ごとの時刻を設定します。時刻を押すと変更できます。</p>
+    <ul>
+      <li>「全ての曜日で同じ時間を設定」にチェックを入れると、毎日同じ時刻になります。</li>
+      <li>チェックを外すと、曜日ごとに違う時刻を設定できます（例：休日の朝だけ遅くする）。</li>
+    </ul>
+    <p>設定が終わったら、右上の「完了」を押すと、1週間の表に戻ります。</p>
+
+    <!-- ===== 5. 飲んだら記録する ===== -->
+    <h2 id="record">5. 飲んだら記録する</h2>
+    <ol class="steps">
+      <li>1週間の表で、その日・その時間帯のマスを押します（「次のお薬」のカードを押しても開けます）。</li>
+      <li>その時間帯のお薬が一覧で表示されます。飲んだお薬の右の「未」を押すと「済」になります。もう一度押すと「未」に戻ります。まとめて記録するときは「すべて済にする」を押します。</li>
+      <li>「戻る」を押すと表に戻ります。その時間帯のお薬がすべて「済」になっていると、表のマスに緑のチェックが付きます。</li>
+    </ol>
+
+    <figure class="figure">
+      <img class="screenshot" src="../images/okusuri/dose-list.jpg" width="553" height="1200" loading="lazy"
+           alt="時間帯のマスを押したときの画面。その時間帯のお薬が一覧で表示され、それぞれに「未」のボタン、下に「すべて済にする」と「戻る」がある">
+      <figcaption>「寝る前」のマスを押したところ。お薬ごとに「未／済」を切り替えられます（お薬の情報はぼかしています）。</figcaption>
+    </figure>
+
+    <!-- ===== 6. 画面の見方 ===== -->
+    <h2 id="screen">6. 画面の見方</h2>
+
+    <h3>「次のお薬」のカード</h3>
+    <p>画面の上に、次に飲むお薬の時間帯と時刻、お薬の種類の数を表示します。</p>
+    <ul>
+      <li>まだ「済」になっていない時間帯は、<b>設定した時刻の2時間後</b>か、<b>次の時間帯の時刻</b>の早い方までは「次のお薬」として表示し続けます。</li>
+      <li>それを過ぎると、「済」になっていなくても次の時間帯の案内に切り替わります。そのとき、飲み忘れた時間帯は同じカードに<span class="text-orange">「朝が未チェック」</span>のようにオレンジ色で表示されます（その日の分のみ）。</li>
+      <li>例：朝 7:00 に記録しなかった場合、9:00 までは「今日 朝 7:00」と表示し、9:00 を過ぎると「今日 昼 12:00」に切り替わって「朝が未チェック」と表示します。</li>
+    </ul>
+
+    <h3>今日の行のマーク</h3>
+    <p>1週間の表では、今日の行が緑の枠で囲まれます。今日の行のマスは、次のマークで状態を表します。</p>
+    <table class="legend">
+      <tbody>
+        <tr>
+          <td class="mark">
+            <svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true"><circle cx="14" cy="14" r="10.5" fill="none" stroke="#1a3e8c" stroke-width="3.5"/></svg>
+          </td>
+          <th scope="row">紺の太い丸</th>
+          <td>次に飲むお薬（「次のお薬」のカードと同じ時間帯）</td>
+        </tr>
+        <tr>
+          <td class="mark">
+            <svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true"><circle cx="14" cy="14" r="12" fill="#f08a24"/><rect x="12.4" y="6.5" width="3.2" height="10" rx="1.6" fill="#fff"/><circle cx="14" cy="20.5" r="1.9" fill="#fff"/></svg>
+          </td>
+          <th scope="row">オレンジの「！」</th>
+          <td>飲み忘れ（時間が過ぎても「済」になっていない）</td>
+        </tr>
+        <tr>
+          <td class="mark">
+            <svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true"><circle cx="14" cy="14" r="12" fill="#12804f"/><path d="M8.5 14.5 L12.5 18.5 L19.5 10" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </td>
+          <th scope="row">緑のチェック</th>
+          <td>飲んだ（その時間帯のお薬がすべて「済」）</td>
+        </tr>
+        <tr>
+          <td class="mark">
+            <svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true"><circle cx="14" cy="14" r="11" fill="none" stroke="#a7aeaa" stroke-width="2.2"/></svg>
+          </td>
+          <th scope="row">灰色の丸</th>
+          <td>これから飲む分</td>
+        </tr>
+        <tr>
+          <td class="mark"><span class="dash">－</span></td>
+          <th scope="row">「－」</th>
+          <td>その時間帯に割り振られたお薬がない</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="meta">今日以外の日は、「済」なら緑のチェック、それ以外は灰色の丸で表示します。過ぎた日の行は少し薄く表示します。</p>
+
+    <h3>「お薬の通知を停止中」</h3>
+    <p>「設定」→「時間設定」で「アラームを鳴らさない」にチェックを入れている間は、画面の左上に「お薬の通知を停止中」と表示されます。アラームは鳴りませんが、表での記録はこれまでどおり使えます。</p>
+
+    <!-- ===== 7. アラームについて ===== -->
+    <h2 id="alarm">7. アラームについて</h2>
+    <ul>
+      <li>お薬が割り振られている時間帯の時刻に、アラームが鳴ります。</li>
+      <li>アラームの画面で「アプリで確認」を押すと、アラームが止まってアプリが開き、そのまま記録できます。「停止」を押した場合は、アラームが止まるだけです。</li>
+      <li>アラームの音は「設定」→「時間設定」→「アラーム音設定」で選べます。「テストアラーム」で実際の鳴り方を確かめられます。</li>
+      <li>アラームの音量は、iPhone の<b>着信音と同じ音量</b>です。iPhone の「設定」→「サウンドと触覚」で調整してください。</li>
+      <li>アラームを止めたいときは、「設定」→「時間設定」の「アラームを鳴らさない」にチェックを入れます。</li>
+    </ul>
+
+    <p>うまくいかないときは、「<a href="support.html">よくある質問・お問い合わせ</a>」もご覧ください。</p>
+  </main>
+
+  <footer>
+    <div class="inner">
+      <a href="../index.html">トップ</a>
+      <a href="support.html">お問い合わせ</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="terms.html">利用規約・免責事項</a>
+      <p>&copy; Jake's Studio</p>
+    </div>
+  </footer>
+</body>
+</html>
