@@ -50,6 +50,25 @@ body.home {
   }
 }
 
+/* 「Kuku81 - 九九れんしゅう」：アプリのアイコン・画面に合わせた薄いオレンジ
+   （変数名は --green のままだが、このページではオレンジとして使う） */
+body.app-kuku {
+  --green: #c2410c;            /* リンク・選ばれているタブの文字（白地でも読みやすい濃いオレンジ） */
+  --green-light: #fde9d4;      /* 選ばれているタブ・ページ切り替えの帯 */
+  --bg: #fff6ec;
+  --border: #f0dcc6;
+}
+
+@media (prefers-color-scheme: dark) {
+  body.app-kuku {
+    --green: #ffa257;
+    --green-light: #3b2614;
+    --bg: #17120d;
+    --card: #221b14;
+    --border: #3d3024;
+  }
+}
+
 * { box-sizing: border-box; }
 
 body {
@@ -201,6 +220,20 @@ nav.app-tabs a {
 }
 
 nav.app-tabs a:hover { color: var(--green); }
+
+/* アプリのタブは、選ばれていないときもそのアプリの色にする（どのページにいても、色でアプリが分かるように）。
+   アプリが増えたら、タブに class="tab-○○" を付けてここに色を足す */
+nav.app-tabs a.tab-okusuri { background: #d8ece1; color: #2f6b4f; }
+nav.app-tabs a.tab-okusuri:hover { color: #12804f; }
+nav.app-tabs a.tab-kuku { background: #fbdcc0; color: #9a4a17; }
+nav.app-tabs a.tab-kuku:hover { color: #c2410c; }
+
+@media (prefers-color-scheme: dark) {
+  nav.app-tabs a.tab-okusuri { background: #1e3a2b; color: #9fd8b9; }
+  nav.app-tabs a.tab-okusuri:hover { color: #3dcc85; }
+  nav.app-tabs a.tab-kuku { background: #43290f; color: #f5c193; }
+  nav.app-tabs a.tab-kuku:hover { color: #ffa257; }
+}
 
 /* 選ばれているタブ：少し高くし、すぐ下の領域と同じ色で線を隠す（下の行で領域ごとに色を合わせる） */
 nav.app-tabs a.active {
