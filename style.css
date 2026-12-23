@@ -69,6 +69,24 @@ body.app-kuku {
   }
 }
 
+/* 「いまなんじなん？」：アプリの背景に合わせた薄い水色 */
+body.app-whattime {
+  --green: #0e7490;            /* リンク・選ばれているタブの文字（白地でも読みやすい濃い水色） */
+  --green-light: #d3f3f8;      /* 選ばれているタブ・ページ切り替えの帯 */
+  --bg: #effbfd;
+  --border: #c9e9ef;
+}
+
+@media (prefers-color-scheme: dark) {
+  body.app-whattime {
+    --green: #5fd4ea;
+    --green-light: #123139;
+    --bg: #0c1517;
+    --card: #142124;
+    --border: #23393e;
+  }
+}
+
 * { box-sizing: border-box; }
 
 body {
@@ -227,12 +245,16 @@ nav.app-tabs a.tab-okusuri { background: #d8ece1; color: #2f6b4f; }
 nav.app-tabs a.tab-okusuri:hover { color: #12804f; }
 nav.app-tabs a.tab-kuku { background: #fbdcc0; color: #9a4a17; }
 nav.app-tabs a.tab-kuku:hover { color: #c2410c; }
+nav.app-tabs a.tab-whattime { background: #c6eef5; color: #0e5f73; }
+nav.app-tabs a.tab-whattime:hover { color: #0e7490; }
 
 @media (prefers-color-scheme: dark) {
   nav.app-tabs a.tab-okusuri { background: #1e3a2b; color: #9fd8b9; }
   nav.app-tabs a.tab-okusuri:hover { color: #3dcc85; }
   nav.app-tabs a.tab-kuku { background: #43290f; color: #f5c193; }
   nav.app-tabs a.tab-kuku:hover { color: #ffa257; }
+  nav.app-tabs a.tab-whattime { background: #123a43; color: #9be3f0; }
+  nav.app-tabs a.tab-whattime:hover { color: #5fd4ea; }
 }
 
 /* 選ばれているタブ：少し高くし、すぐ下の領域と同じ色で線を隠す（下の行で領域ごとに色を合わせる） */
